@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.noteapp.R
@@ -19,9 +20,9 @@ import com.example.noteapp.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StandardTopAppBar(
-    title: String,
+    title: String = "",
     onNavigateUp: (() -> Unit)? = null,
-    navigationIcon: androidx.compose.ui.graphics.vector.ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
+    navigationIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(

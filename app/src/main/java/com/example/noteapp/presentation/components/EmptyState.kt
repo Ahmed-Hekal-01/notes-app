@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun EmptyState(
-    text: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    text: String = ""
 ) {
     Box(
         modifier = modifier.fillMaxSize(),

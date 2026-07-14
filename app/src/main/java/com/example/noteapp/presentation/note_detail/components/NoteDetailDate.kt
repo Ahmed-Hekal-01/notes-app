@@ -14,8 +14,8 @@ import com.example.noteapp.R
 
 @Composable
 fun NoteDetailDate(
-    dateString: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    dateString: String = ""
 ) {
     Column(modifier = modifier) {
         Text(

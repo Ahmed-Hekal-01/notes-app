@@ -39,10 +39,10 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun SwipeToDeleteNoteItem(
-    note: Note,
-    onDelete: () -> Unit,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    note: Note,
+    onDelete: () -> Unit = {},
+    onClick: () -> Unit = {},
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {

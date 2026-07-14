@@ -14,9 +14,9 @@ import com.example.noteapp.R
 
 @Composable
 fun StandardButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    text: String = "",
+    onClick: () -> Unit = {}
 ) {
     Button(
         onClick = onClick,

@@ -19,9 +19,9 @@ import com.example.noteapp.R
 
 @Composable
 fun SearchBar(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    query: String = "",
+    onQueryChange: (String) -> Unit = {}
 ) {
     OutlinedTextField(
         value = query,

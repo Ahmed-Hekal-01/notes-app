@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.collectLatest
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditNoteScreen(
-    onNavigate: (IAddEditNoteNavigation) -> Unit
+    onNavigate: (IAddEditNoteNavigation) -> Unit = {}
 ) {
     val viewModel: AddEditNoteViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -61,8 +61,8 @@ fun AddEditNoteScreen(
 @Composable
 fun AddEditNoteScreenContent(
     state: AddEditNoteState,
-    onEvent: (IAddEditNoteEvent) -> Unit,
-    onNavigate: (IAddEditNoteNavigation) -> Unit
+    onEvent: (IAddEditNoteEvent) -> Unit = {},
+    onNavigate: (IAddEditNoteNavigation) -> Unit = {}
 ) {
 
     val focusManager = LocalFocusManager.current

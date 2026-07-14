@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 
 @Composable
-fun AddNoteFloatingActionButton(onClickAction: () -> Unit) {
+fun AddNoteFloatingActionButton(onClickAction: () -> Unit = {}) {
 
     FloatingActionButton(
         onClick = onClickAction,

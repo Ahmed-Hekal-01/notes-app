@@ -10,8 +10,8 @@ import com.example.noteapp.R
 
 @Composable
 fun HomeTitle(
-    title: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    title: String = ""
 ) {
     Text(
         text = title,

@@ -19,9 +19,9 @@ import com.example.noteapp.R
 
 @Composable
 fun StandardOutlinedButton(
-    text: String,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    text: String = "",
+    onClick: () -> Unit = {},
     icon: Painter? = null,
     color: Color = MaterialTheme.colorScheme.primary
 ) {

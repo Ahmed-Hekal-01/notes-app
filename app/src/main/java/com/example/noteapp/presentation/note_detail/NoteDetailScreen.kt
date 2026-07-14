@@ -14,10 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.sharp.Delete
-import androidx.compose.material.icons.twotone.Delete
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -30,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -49,7 +45,7 @@ import com.example.noteapp.util.SharedTransitionKeys
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteDetailScreen(
-    onNavigate: (INoteDetailNavigation) -> Unit,
+    onNavigate: (INoteDetailNavigation) -> Unit = {},
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -78,8 +74,8 @@ fun NoteDetailScreen(
 @Composable
 fun NoteDetailScreenContent(
     state: NoteDetailState,
-    onEvent: (INoteDetailEvent) -> Unit,
-    onNavigate: (INoteDetailNavigation) -> Unit,
+    onEvent: (INoteDetailEvent) -> Unit = {},
+    onNavigate: (INoteDetailNavigation) -> Unit = {},
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {

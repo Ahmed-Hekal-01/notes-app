@@ -43,8 +43,7 @@ import kotlinx.coroutines.flow.collectLatest
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    // add default values
-    onNavigate: (IHomeNavigation) -> Unit,
+    onNavigate: (IHomeNavigation) -> Unit = {},
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -79,9 +78,9 @@ fun HomeScreen(
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreenContent(
-    state: HomeState,
-    onEvent: (IHomeEvent) -> Unit,
-    paddingValues: PaddingValues,
+    state: HomeState = HomeState(),
+    onEvent: (IHomeEvent) -> Unit = {},
+    paddingValues: PaddingValues = PaddingValues(),
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {

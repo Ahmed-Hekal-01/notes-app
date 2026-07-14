@@ -19,11 +19,11 @@ import com.example.noteapp.util.SharedTransitionKeys
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun NoteDetailDescription(
-    description: String,
+    modifier: Modifier = Modifier,
+    description: String = "",
     noteId: Int,
     sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
-    modifier: Modifier = Modifier
+    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     Column(modifier = modifier) {
         Text(

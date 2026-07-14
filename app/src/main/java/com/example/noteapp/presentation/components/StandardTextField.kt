@@ -16,12 +16,12 @@ import com.example.noteapp.R
 
 @Composable
 fun StandardTextField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = "",
+    value: String = "",
+    onValueChange: (String) -> Unit = {},
     placeholder: String,
     errorText: String?,
-    modifier: Modifier = Modifier,
     textFieldModifier: Modifier = Modifier.fillMaxWidth(),
     singleLine: Boolean = false
 ) {
