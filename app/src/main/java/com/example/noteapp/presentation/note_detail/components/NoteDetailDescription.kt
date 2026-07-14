@@ -1,8 +1,8 @@
+@file:OptIn(ExperimentalSharedTransitionApi::class)
+
 package com.example.noteapp.presentation.note_detail.components
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -14,17 +14,19 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.noteapp.R
+import com.example.noteapp.util.LocalAnimatedVisibilityScope
+import com.example.noteapp.util.LocalSharedTransitionScope
 import com.example.noteapp.util.SharedTransitionKeys
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun NoteDetailDescription(
     modifier: Modifier = Modifier,
     description: String = "",
     noteId: Int,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
+    val sharedTransitionScope = LocalSharedTransitionScope.current
+    val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
+
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.label_description),

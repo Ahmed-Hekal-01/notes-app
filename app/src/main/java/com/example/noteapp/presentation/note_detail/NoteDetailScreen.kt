@@ -2,9 +2,7 @@
 
 package com.example.noteapp.presentation.note_detail
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -40,14 +38,14 @@ import com.example.noteapp.presentation.components.StandardTopAppBar
 import com.example.noteapp.presentation.note_detail.components.NoteDetailDate
 import com.example.noteapp.presentation.note_detail.components.NoteDetailDescription
 import com.example.noteapp.presentation.note_detail.components.NoteDetailHeader
+import com.example.noteapp.util.LocalAnimatedVisibilityScope
+import com.example.noteapp.util.LocalSharedTransitionScope
 import com.example.noteapp.util.SharedTransitionKeys
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteDetailScreen(
     onNavigate: (INoteDetailNavigation) -> Unit = {},
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     val viewModel: NoteDetailViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -64,9 +62,7 @@ fun NoteDetailScreen(
     NoteDetailScreenContent(
         state = state,
         onEvent = viewModel::onEvent,
-        onNavigate = onNavigate,
-        sharedTransitionScope = sharedTransitionScope,
-        animatedVisibilityScope = animatedVisibilityScope
+        onNavigate = onNavigate
     )
 }
 
@@ -76,9 +72,9 @@ fun NoteDetailScreenContent(
     state: NoteDetailState,
     onEvent: (INoteDetailEvent) -> Unit = {},
     onNavigate: (INoteDetailNavigation) -> Unit = {},
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
+    val sharedTransitionScope = LocalSharedTransitionScope.current
+    val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
 
     Scaffold(
         topBar = {
@@ -123,17 +119,13 @@ fun NoteDetailScreenContent(
                     ) {
                         NoteDetailHeader(
                             title = state.note.title,
-                            noteId = state.note.id,
-                            sharedTransitionScope = sharedTransitionScope,
-                            animatedVisibilityScope = animatedVisibilityScope
+                            noteId = state.note.id
                         )
                         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
                         NoteDetailDescription(
                             description = state.note.description,
-                            noteId = state.note.id,
-                            sharedTransitionScope = sharedTransitionScope,
-                            animatedVisibilityScope = animatedVisibilityScope
+                            noteId = state.note.id
                         )
 
                         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))

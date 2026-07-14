@@ -1,7 +1,10 @@
+@file:OptIn(ExperimentalSharedTransitionApi::class)
+
 package com.example.noteapp.presentation.home.components
 
-import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,27 +16,38 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.noteapp.R
 import com.example.noteapp.domain.model.Note
+import com.example.noteapp.ui.theme.NoteappTheme
+import com.example.noteapp.util.LocalAnimatedVisibilityScope
+import com.example.noteapp.util.LocalSharedTransitionScope
 import com.example.noteapp.util.SharedTransitionKeys
+import com.example.noteapp.util.SharedTransitionPreview
 
 @Composable
 fun NoteItemCard(
     note: Note,
     modifier: Modifier = Modifier,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
+    val sharedTransitionScope = LocalSharedTransitionScope.current
+    val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
+
     with(sharedTransitionScope) {
         ElevatedCard(
             modifier = modifier
                 .sharedElement(
-                    sharedContentState = rememberSharedContentState(key = SharedTransitionKeys.noteCard(note.id)),
+                    sharedContentState = rememberSharedContentState(
+                        key = SharedTransitionKeys.noteCard(
+                            note.id
+                        )
+                    ),
                     animatedVisibilityScope = animatedVisibilityScope
                 )
                 .height(dimensionResource(R.dimen.note_item_height))
@@ -63,7 +77,11 @@ fun NoteItemCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.sharedElement(
-                            sharedContentState = rememberSharedContentState(key = SharedTransitionKeys.noteTitle(note.id)),
+                            sharedContentState = rememberSharedContentState(
+                                key = SharedTransitionKeys.noteTitle(
+                                    note.id
+                                )
+                            ),
                             animatedVisibilityScope = animatedVisibilityScope
                         )
                     )
@@ -73,7 +91,11 @@ fun NoteItemCard(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.sharedElement(
-                            sharedContentState = rememberSharedContentState(key = SharedTransitionKeys.noteDescription(note.id)),
+                            sharedContentState = rememberSharedContentState(
+                                key = SharedTransitionKeys.noteDescription(
+                                    note.id
+                                )
+                            ),
                             animatedVisibilityScope = animatedVisibilityScope
                         )
                     )
@@ -84,6 +106,24 @@ fun NoteItemCard(
                     color = Color.Gray,
                 )
             }
+        }
+    }
+}
+
+@Preview
+@Composable
+fun NoteItemCardPreview() {
+    NoteappTheme {
+        SharedTransitionPreview {
+            NoteItemCard(
+                note = Note(
+                    id = 1,
+                    title = "TODO()",
+                    description = "TODO()",
+                    timestamp = System.currentTimeMillis(),
+                    dateString = "TODO()"
+                ),
+            )
         }
     }
 }

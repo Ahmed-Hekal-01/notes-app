@@ -3,9 +3,7 @@
 package com.example.noteapp.presentation.home
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,8 +42,6 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun HomeScreen(
     onNavigate: (IHomeNavigation) -> Unit = {},
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     val viewModel: HomeViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,9 +64,7 @@ fun HomeScreen(
         HomeScreenContent(
             state = state,
             onEvent = viewModel::onEvent,
-            paddingValues = paddingValues,
-            sharedTransitionScope = sharedTransitionScope,
-            animatedVisibilityScope = animatedVisibilityScope
+            paddingValues = paddingValues
         )
     }
 }
@@ -81,8 +75,6 @@ fun HomeScreenContent(
     state: HomeState = HomeState(),
     onEvent: (IHomeEvent) -> Unit = {},
     paddingValues: PaddingValues = PaddingValues(),
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
 
     val focusManager = LocalFocusManager.current
@@ -146,9 +138,7 @@ fun HomeScreenContent(
                                 note = note,
                                 onDelete = { onEvent(IHomeEvent.DeleteNote(note)) },
                                 onClick = { onEvent(IHomeEvent.NoteClicked(note.id)) },
-                                modifier = Modifier.animateItem(),
-                                sharedTransitionScope = sharedTransitionScope,
-                                animatedVisibilityScope = animatedVisibilityScope
+                                modifier = Modifier.animateItem()
                             )
                         }
                     }

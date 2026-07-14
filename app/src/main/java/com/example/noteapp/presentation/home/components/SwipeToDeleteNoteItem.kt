@@ -1,8 +1,6 @@
 package com.example.noteapp.presentation.home.components
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -43,8 +41,6 @@ fun SwipeToDeleteNoteItem(
     note: Note,
     onDelete: () -> Unit = {},
     onClick: () -> Unit = {},
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
 ) {
 
     val thresholdPercent = stringResource(R.string.swipe_threshold_ratio).toFloat()
@@ -121,9 +117,7 @@ fun SwipeToDeleteNoteItem(
                 note = note,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onClick() },
-                sharedTransitionScope = sharedTransitionScope,
-                animatedVisibilityScope = animatedVisibilityScope
+                    .clickable { onClick() }
             )
         }
     )
