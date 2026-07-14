@@ -97,10 +97,12 @@ fun HomeScreenContent(
             }
     ) {
 
-        SearchBar(
-            query = state.searchQuery,
-            onQueryChange = { onEvent(IHomeEvent.SearchQueryChanged(it)) }
-        )
+        if (state.notes.isNotEmpty()) {
+            SearchBar(
+                query = state.searchQuery,
+                onQueryChange = { onEvent(IHomeEvent.SearchQueryChanged(it)) }
+            )
+        }
 
         HomeTitle(title = stringResource(R.string.home_title))
 
