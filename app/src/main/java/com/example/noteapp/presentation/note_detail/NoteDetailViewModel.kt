@@ -19,16 +19,20 @@ class NoteDetailViewModel @Inject constructor(
 ) : MviViewModel<NoteDetailState, INoteDetailEvent, INoteDetailEffect>() {
 
     override fun createInitialState(): NoteDetailState = NoteDetailState()
+    private val args = savedStateHandle.toRoute<Screens.NoteDetail>()
 
     init {
-        val args = savedStateHandle.toRoute<Screens.NoteDetail>()
-        noteUseCases.getNoteFlow(args.noteId).onEach { note ->
-                    setState { copy(note = note, isLoading = false) }
-                }.launchIn(viewModelScope)
+        onEvent(INoteDetailEvent.OnScreenOpened)
     }
 
     override fun handleEvent(event: INoteDetailEvent) {
         when (event) {
+            is INoteDetailEvent.OnScreenOpened -> {
+                noteUseCases.getNoteFlow(args.noteId).onEach { note ->
+                    setState { copy(note = note, isLoading = false) }
+                }.launchIn(viewModelScope)
+            }
+
             is INoteDetailEvent.DeleteNote -> {
                 viewModelScope.launch {
                     state.value.note?.let { note ->
@@ -37,6 +41,7 @@ class NoteDetailViewModel @Inject constructor(
                     }
                 }
             }
+
             is INoteDetailEvent.EditNote -> {
                 state.value.note?.let { note ->
                     setEffect(INoteDetailEffect.NavigateToEditNote(note.id))

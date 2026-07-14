@@ -18,28 +18,32 @@ class AddEditNoteViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : MviViewModel<AddEditNoteState, IAddEditNoteEvent, IAddEditNoteEffect>() {
 
+    private val args = savedStateHandle.toRoute<Screens.AddEditNote>()
+
     init {
-        val args = savedStateHandle.toRoute<Screens.AddEditNote>()
-        args.noteId?.let { noteId ->
-            viewModelScope.launch {
-                noteUseCases.getNote(noteId)?.let { note ->
-                    setState { 
-                        copy(
-                            title = note.title, 
-                            description = note.description,
-                            noteId = note.id,
-                            timestamp = note.timestamp
-                        ) 
-                    }
-                }
-            }
-        }
+        onEvent(IAddEditNoteEvent.OnScreenOpened)
     }
 
     override fun createInitialState(): AddEditNoteState = AddEditNoteState()
 
     override fun handleEvent(event: IAddEditNoteEvent) {
         when (event) {
+            is IAddEditNoteEvent.OnScreenOpened -> {
+                args.noteId?.let { noteId ->
+                    viewModelScope.launch {
+                        noteUseCases.getNote(noteId)?.let { note ->
+                            setState { 
+                                copy(
+                                    title = note.title, 
+                                    description = note.description,
+                                    noteId = note.id,
+                                    timestamp = note.timestamp
+                                ) 
+                            }
+                        }
+                    }
+                }
+            }
             is IAddEditNoteEvent.EnteredTitle -> {
                 setState { copy(title = event.value, titleError = null) }
             }

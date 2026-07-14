@@ -19,12 +19,14 @@ class HomeViewModel @Inject constructor(
     private var getNotesJob: Job? = null
 
     init {
-       // send event instead
-        getNotes()
+        onEvent(IHomeEvent.OnScreenOpened)
     }
 
     override fun handleEvent(event: IHomeEvent) {
         when (event) {
+            is IHomeEvent.OnScreenOpened -> {
+                getNotes()
+            }
             is IHomeEvent.SearchQueryChanged -> {
                 setState { copy(searchQuery = event.query) }
 
