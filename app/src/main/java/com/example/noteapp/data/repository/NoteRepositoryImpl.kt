@@ -35,7 +35,7 @@ class NoteRepositoryImpl @Inject constructor(
     }
 
     override suspend fun insertNote(note: Note) {
-        dao.insertNote(note.toNoteEntity())
+        dao.upsertNote(note.toNoteEntity())
     }
 
     override suspend fun deleteNote(note: Note) {

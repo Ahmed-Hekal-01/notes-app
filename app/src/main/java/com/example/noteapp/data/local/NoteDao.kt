@@ -2,8 +2,7 @@ package com.example.noteapp.data.local
 
 import androidx.room.Dao
 import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
+import androidx.room.Upsert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
@@ -22,9 +21,8 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE id = :id")
     fun getNoteByIdFlow(id: Int): Flow<NoteEntity?>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertNote(note: NoteEntity)
-    // use upsert f
+    @Upsert
+    suspend fun upsertNote(note: NoteEntity)
     @Delete
     suspend fun deleteNote(note: NoteEntity)
 }
