@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">18dp</dimen>
+    <dimen name="padding_large">24dp</dimen>
+    <dimen name="card_elevation">1dp</dimen>
+    
+    <dimen name="note_item_height">150dp</dimen>
+    <dimen name="note_description_height">200dp</dimen>
+    <dimen name="rounded_corner_radius">8dp</dimen>
+    <dimen name="border_width">1dp</dimen>
+    <dimen name="fab_size">64dp</dimen>
+    <dimen name="fab_icon_size">32dp</dimen>
+    <dimen name="fab_offset">12dp</dimen>
+    
+    <dimen name="note_title_text_size">20sp</dimen>
+    <dimen name="home_title_text_size">28sp</dimen>
+    <dimen name="inner_padding">4dp</dimen>
+</resources>
