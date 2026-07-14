@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.noteapp.domain.model.Note
 import com.example.noteapp.domain.usecase.NoteUseCases
-import com.example.noteapp.domain.usecase.NoteValidationResult
+import com.example.noteapp.domain.usecase.INoteValidationResult
 import com.example.noteapp.presentation.base.MviViewModel
 import androidx.navigation.toRoute
 import com.example.noteapp.presentation.navigation.Screens
@@ -16,7 +16,7 @@ import javax.inject.Inject
 class AddEditNoteViewModel @Inject constructor(
     private val noteUseCases: NoteUseCases,
     savedStateHandle: SavedStateHandle
-) : MviViewModel<AddEditNoteState, AddEditNoteEvent, AddEditNoteEffect>() {
+) : MviViewModel<AddEditNoteState, IAddEditNoteEvent, IAddEditNoteEffect>() {
 
     init {
         val args = savedStateHandle.toRoute<Screens.AddEditNote>()
@@ -38,17 +38,17 @@ class AddEditNoteViewModel @Inject constructor(
 
     override fun createInitialState(): AddEditNoteState = AddEditNoteState()
 
-    override fun handleEvent(event: AddEditNoteEvent) {
+    override fun handleEvent(event: IAddEditNoteEvent) {
         when (event) {
-            is AddEditNoteEvent.EnteredTitle -> {
+            is IAddEditNoteEvent.EnteredTitle -> {
                 setState { copy(title = event.value, titleError = null) }
             }
 
-            is AddEditNoteEvent.EnteredDescription -> {
+            is IAddEditNoteEvent.EnteredDescription -> {
                 setState { copy(description = event.value, descriptionError = null) }
             }
 
-            is AddEditNoteEvent.SaveNoteClicked -> {
+            is IAddEditNoteEvent.SaveNoteClicked -> {
                 viewModelScope.launch {
                     val result = noteUseCases.addNote(
                         Note(
@@ -59,11 +59,11 @@ class AddEditNoteViewModel @Inject constructor(
                         )
                     )
                     when (result) {
-                        is NoteValidationResult.Success -> {
-                            setEffect(AddEditNoteEffect.NoteSavedSuccessfully)
+                        is INoteValidationResult.Success -> {
+                            setEffect(IAddEditNoteEffect.NoteSavedSuccessfully)
                         }
 
-                        is NoteValidationResult.Error -> {
+                        is INoteValidationResult.Error -> {
                             setState {
                                 copy(
                                     titleError = result.titleError,

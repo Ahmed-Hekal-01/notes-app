@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun HomeScreen(
     // add default values
-    onNavigate: (HomeNavigation) -> Unit,
+    onNavigate: (IHomeNavigation) -> Unit,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -54,8 +54,8 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
-                is HomeEffect.NavigateToNoteDetail -> {
-                    onNavigate(HomeNavigation.ToNoteDetail(effect.noteId))
+                is IHomeEffect.NavigateToNoteDetail -> {
+                    onNavigate(IHomeNavigation.ToNoteDetail(effect.noteId))
                 }
             }
         }
@@ -63,7 +63,7 @@ fun HomeScreen(
 
     Scaffold(
         floatingActionButton = {
-            AddNoteFloatingActionButton(onClickAction = { onNavigate(HomeNavigation.ToAddEditNote) })
+            AddNoteFloatingActionButton(onClickAction = { onNavigate(IHomeNavigation.ToAddEditNote) })
         }
     ) { paddingValues ->
         HomeScreenContent(
@@ -80,7 +80,7 @@ fun HomeScreen(
 @Composable
 fun HomeScreenContent(
     state: HomeState,
-    onEvent: (HomeEvent) -> Unit,
+    onEvent: (IHomeEvent) -> Unit,
     paddingValues: PaddingValues,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
@@ -108,7 +108,7 @@ fun HomeScreenContent(
 
         SearchBar(
             query = state.searchQuery,
-            onQueryChange = { onEvent(HomeEvent.SearchQueryChanged(it)) }
+            onQueryChange = { onEvent(IHomeEvent.SearchQueryChanged(it)) }
         )
 
         HomeTitle(title = stringResource(R.string.home_title))
@@ -145,8 +145,8 @@ fun HomeScreenContent(
                         items(state.notes, key = { it.id }) { note ->
                             SwipeToDeleteNoteItem(
                                 note = note,
-                                onDelete = { onEvent(HomeEvent.DeleteNote(note)) },
-                                onClick = { onEvent(HomeEvent.NoteClicked(note.id)) },
+                                onDelete = { onEvent(IHomeEvent.DeleteNote(note)) },
+                                onClick = { onEvent(IHomeEvent.NoteClicked(note.id)) },
                                 modifier = Modifier.animateItem(),
                                 sharedTransitionScope = sharedTransitionScope,
                                 animatedVisibilityScope = animatedVisibilityScope

@@ -3,7 +3,7 @@ package com.example.noteapp.domain.repository
 import com.example.noteapp.domain.model.Note
 import kotlinx.coroutines.flow.Flow
 
-interface NoteRepository {
+interface INoteRepository {
     fun getAllNotes(): Flow<List<Note>>
     fun searchNotes(query: String): Flow<List<Note>>
     suspend fun getNoteById(id: Int): Note?

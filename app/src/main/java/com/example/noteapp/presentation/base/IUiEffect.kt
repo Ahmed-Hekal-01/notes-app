@@ -8,4 +8,4 @@ package com.example.noteapp.presentation.base
  * Every feature's sealed effect class must implement this so it can be used
  * as the [F] type parameter in [MviViewModel].
  */
-interface UiEffect
+interface IUiEffect

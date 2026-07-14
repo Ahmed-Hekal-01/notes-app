@@ -6,4 +6,4 @@ package com.example.noteapp.presentation.base
  * Every feature's state data class must implement this so it can be used
  * as the [S] type parameter in [MviViewModel].
  */
-interface UiState
+interface IUiState

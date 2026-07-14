@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
-abstract class MviViewModel<S : UiState, E : UiEvent, F : UiEffect> : ViewModel() {
+abstract class MviViewModel<S : IUiState, E : IUiEvent, F : IUiEffect> : ViewModel() {
 
     private val initialState: S by lazy { createInitialState() }
 

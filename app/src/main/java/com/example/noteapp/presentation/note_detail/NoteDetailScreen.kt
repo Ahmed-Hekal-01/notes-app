@@ -49,7 +49,7 @@ import com.example.noteapp.util.SharedTransitionKeys
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteDetailScreen(
-    onNavigate: (NoteDetailNavigation) -> Unit,
+    onNavigate: (INoteDetailNavigation) -> Unit,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -59,8 +59,8 @@ fun NoteDetailScreen(
     LaunchedEffect(Unit) {
         viewModel.effect.collect { event ->
             when (event) {
-                is NoteDetailEffect.DeleteNote -> onNavigate(NoteDetailNavigation.NavigateUp)
-                is NoteDetailEffect.NavigateToEditNote -> onNavigate(NoteDetailNavigation.ToEditNote(event.noteId))
+                is INoteDetailEffect.DeleteNote -> onNavigate(INoteDetailNavigation.NavigateUp)
+                is INoteDetailEffect.NavigateToEditNote -> onNavigate(INoteDetailNavigation.ToEditNote(event.noteId))
             }
         }
     }
@@ -78,8 +78,8 @@ fun NoteDetailScreen(
 @Composable
 fun NoteDetailScreenContent(
     state: NoteDetailState,
-    onEvent: (NoteDetailEvent) -> Unit,
-    onNavigate: (NoteDetailNavigation) -> Unit,
+    onEvent: (INoteDetailEvent) -> Unit,
+    onNavigate: (INoteDetailNavigation) -> Unit,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -88,9 +88,9 @@ fun NoteDetailScreenContent(
         topBar = {
             StandardTopAppBar(
                 title = stringResource(R.string.note_details),
-                onNavigateUp = { onNavigate(NoteDetailNavigation.NavigateUp) },
+                onNavigateUp = { onNavigate(INoteDetailNavigation.NavigateUp) },
                 actions = {
-                    IconButton(onClick = { onEvent(NoteDetailEvent.EditNote) }) {
+                    IconButton(onClick = { onEvent(INoteDetailEvent.EditNote) }) {
                         Icon(
                             imageVector = Icons.Outlined.Edit,
                             contentDescription = stringResource(R.string.edit_note)
@@ -151,7 +151,7 @@ fun NoteDetailScreenContent(
 
                     StandardOutlinedButton(
                         text = stringResource(R.string.delete_note),
-                        onClick = { onEvent(NoteDetailEvent.DeleteNote) },
+                        onClick = { onEvent(INoteDetailEvent.DeleteNote) },
                         icon = painterResource(R.drawable.trash_can_outline),
                         color = MaterialTheme.colorScheme.error
                     )

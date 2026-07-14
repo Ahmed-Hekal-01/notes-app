@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.collectLatest
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditNoteScreen(
-    onNavigate: (AddEditNoteNavigation) -> Unit
+    onNavigate: (IAddEditNoteNavigation) -> Unit
 ) {
     val viewModel: AddEditNoteViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -43,8 +43,8 @@ fun AddEditNoteScreen(
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { event ->
             when (event) {
-                is AddEditNoteEffect.NoteSavedSuccessfully -> {
-                    onNavigate(AddEditNoteNavigation.NavigateUp)
+                is IAddEditNoteEffect.NoteSavedSuccessfully -> {
+                    onNavigate(IAddEditNoteNavigation.NavigateUp)
                 }
             }
         }
@@ -61,8 +61,8 @@ fun AddEditNoteScreen(
 @Composable
 fun AddEditNoteScreenContent(
     state: AddEditNoteState,
-    onEvent: (AddEditNoteEvent) -> Unit,
-    onNavigate: (AddEditNoteNavigation) -> Unit
+    onEvent: (IAddEditNoteEvent) -> Unit,
+    onNavigate: (IAddEditNoteNavigation) -> Unit
 ) {
 
     val focusManager = LocalFocusManager.current
@@ -77,7 +77,7 @@ fun AddEditNoteScreenContent(
         topBar = {
             StandardTopAppBar(
                 title = stringResource(if (state.isEditing) R.string.edit_note else R.string.add_note),
-                onNavigateUp = { onNavigate(AddEditNoteNavigation.NavigateUp) },
+                onNavigateUp = { onNavigate(IAddEditNoteNavigation.NavigateUp) },
                 navigationIcon = Icons.AutoMirrored.Filled.ArrowBackIos
             )
         }, modifier = Modifier.pointerInput(Unit) {
@@ -102,7 +102,7 @@ fun AddEditNoteScreenContent(
                 StandardTextField(
                     label = stringResource(R.string.label_title),
                     value = state.title,
-                    onValueChange = { onEvent(AddEditNoteEvent.EnteredTitle(it)) },
+                    onValueChange = { onEvent(IAddEditNoteEvent.EnteredTitle(it)) },
                     placeholder = stringResource(R.string.title_placeholder),
                     errorText = state.titleError?.asString(),
                     singleLine = true
@@ -113,7 +113,7 @@ fun AddEditNoteScreenContent(
                 StandardTextField(
                     label = stringResource(R.string.label_description),
                     value = state.description,
-                    onValueChange = { onEvent(AddEditNoteEvent.EnteredDescription(it)) },
+                    onValueChange = { onEvent(IAddEditNoteEvent.EnteredDescription(it)) },
                     placeholder = stringResource(R.string.description_placeholder),
                     errorText = state.descriptionError?.asString(),
                     textFieldModifier = Modifier
@@ -126,7 +126,7 @@ fun AddEditNoteScreenContent(
 
             StandardButton(
                 text = stringResource(R.string.save_note),
-                onClick = { onEvent(AddEditNoteEvent.SaveNoteClicked) }
+                onClick = { onEvent(IAddEditNoteEvent.SaveNoteClicked) }
             )
         }
     }

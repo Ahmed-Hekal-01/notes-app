@@ -6,4 +6,4 @@ package com.example.noteapp.presentation.base
  * Every feature's sealed event class must implement this so it can be used
  * as the [E] type parameter in [MviViewModel].
  */
-interface UiEvent
+interface IUiEvent

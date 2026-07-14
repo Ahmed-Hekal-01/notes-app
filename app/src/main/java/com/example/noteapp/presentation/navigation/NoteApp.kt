@@ -13,11 +13,11 @@ import com.example.noteapp.R
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.noteapp.presentation.add_edit_note.AddEditNoteNavigation
+import com.example.noteapp.presentation.add_edit_note.IAddEditNoteNavigation
 import com.example.noteapp.presentation.add_edit_note.AddEditNoteScreen
-import com.example.noteapp.presentation.home.HomeNavigation
+import com.example.noteapp.presentation.home.IHomeNavigation
 import com.example.noteapp.presentation.home.HomeScreen
-import com.example.noteapp.presentation.note_detail.NoteDetailNavigation
+import com.example.noteapp.presentation.note_detail.INoteDetailNavigation
 import com.example.noteapp.presentation.note_detail.NoteDetailScreen
 
 @Composable
@@ -38,11 +38,11 @@ fun NoteApp() {
                 HomeScreen(
                     onNavigate = { navigation ->
                         when (navigation) {
-                            is HomeNavigation.ToAddEditNote -> {
+                            is IHomeNavigation.ToAddEditNote -> {
                                 navController.navigate(Screens.AddEditNote())
                             }
 
-                            is HomeNavigation.ToNoteDetail -> {
+                            is IHomeNavigation.ToNoteDetail -> {
                                 navController.navigate(
                                     Screens.NoteDetail(
                                         navigation.noteId
@@ -59,7 +59,7 @@ fun NoteApp() {
                 AddEditNoteScreen(
                     onNavigate = { navigation ->
                         when (navigation) {
-                            is AddEditNoteNavigation.NavigateUp -> navController.navigateUp()
+                            is IAddEditNoteNavigation.NavigateUp -> navController.navigateUp()
                         }
                     }
                 )
@@ -68,8 +68,8 @@ fun NoteApp() {
                 NoteDetailScreen(
                     onNavigate = { navigation ->
                         when (navigation) {
-                            is NoteDetailNavigation.NavigateUp -> navController.navigateUp()
-                            is NoteDetailNavigation.ToEditNote -> navController.navigate(
+                            is INoteDetailNavigation.NavigateUp -> navController.navigateUp()
+                            is INoteDetailNavigation.ToEditNote -> navController.navigate(
                                 Screens.AddEditNote(
                                     noteId = navigation.noteId
                                 )

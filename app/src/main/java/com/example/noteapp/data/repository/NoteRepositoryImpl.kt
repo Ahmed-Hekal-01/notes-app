@@ -1,18 +1,18 @@
 package com.example.noteapp.data.repository
 
-import com.example.noteapp.data.local.NoteDao
+import com.example.noteapp.data.local.INoteDao
 import com.example.noteapp.data.mapper.toNoteDomain
 import com.example.noteapp.data.mapper.toNoteEntity
 import com.example.noteapp.domain.model.Note
-import com.example.noteapp.domain.repository.NoteRepository
+import com.example.noteapp.domain.repository.INoteRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 import javax.inject.Inject
 
 class NoteRepositoryImpl @Inject constructor(
-    private val dao: NoteDao
-) : NoteRepository {
+    private val dao: INoteDao
+) : INoteRepository {
 
     override fun getAllNotes(): Flow<List<Note>> {
         return dao.getAllNotes().map { entities ->

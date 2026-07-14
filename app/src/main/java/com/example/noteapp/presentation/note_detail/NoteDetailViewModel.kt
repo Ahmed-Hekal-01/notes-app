@@ -16,7 +16,7 @@ import javax.inject.Inject
 class NoteDetailViewModel @Inject constructor(
     private val noteUseCases: NoteUseCases,
     savedStateHandle: SavedStateHandle
-) : MviViewModel<NoteDetailState, NoteDetailEvent, NoteDetailEffect>() {
+) : MviViewModel<NoteDetailState, INoteDetailEvent, INoteDetailEffect>() {
 
     override fun createInitialState(): NoteDetailState = NoteDetailState()
 
@@ -27,19 +27,19 @@ class NoteDetailViewModel @Inject constructor(
                 }.launchIn(viewModelScope)
     }
 
-    override fun handleEvent(event: NoteDetailEvent) {
+    override fun handleEvent(event: INoteDetailEvent) {
         when (event) {
-            is NoteDetailEvent.DeleteNote -> {
+            is INoteDetailEvent.DeleteNote -> {
                 viewModelScope.launch {
                     state.value.note?.let { note ->
                         noteUseCases.deleteNote(note)
-                        setEffect(NoteDetailEffect.DeleteNote)
+                        setEffect(INoteDetailEffect.DeleteNote)
                     }
                 }
             }
-            is NoteDetailEvent.EditNote -> {
+            is INoteDetailEvent.EditNote -> {
                 state.value.note?.let { note ->
-                    setEffect(NoteDetailEffect.NavigateToEditNote(note.id))
+                    setEffect(INoteDetailEffect.NavigateToEditNote(note.id))
                 }
             }
         }

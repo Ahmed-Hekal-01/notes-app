@@ -1,7 +1,7 @@
 package com.example.noteapp.di
 
 import com.example.noteapp.data.repository.NoteRepositoryImpl
-import com.example.noteapp.domain.repository.NoteRepository
+import com.example.noteapp.domain.repository.INoteRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -16,5 +16,5 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindNoteRepository(
         noteRepositoryImpl: NoteRepositoryImpl
-    ): NoteRepository
+    ): INoteRepository
 }

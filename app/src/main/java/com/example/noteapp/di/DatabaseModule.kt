@@ -2,7 +2,7 @@ package com.example.noteapp.di
 
 import android.app.Application
 import androidx.room.Room
-import com.example.noteapp.data.local.NoteDao
+import com.example.noteapp.data.local.INoteDao
 import com.example.noteapp.data.local.NoteDatabase
 import dagger.Module
 import dagger.Provides
@@ -26,7 +26,7 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideNoteDao(db: NoteDatabase): NoteDao {
+    fun provideNoteDao(db: NoteDatabase): INoteDao {
         return db.noteDao
     }
 }

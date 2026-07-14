@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.example.noteapp.domain.usecase.AddNoteUseCase
 import com.example.noteapp.domain.usecase.NoteUseCases
-import com.example.noteapp.domain.usecase.NoteValidationResult
+import com.example.noteapp.domain.usecase.INoteValidationResult
 import com.example.noteapp.utils.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.every
@@ -36,7 +36,7 @@ class AddEditNoteViewModelTest {
     @Test
     fun `EnteredTitle event updates the state correctly`() = runTest {
         // ACTION: User types a title
-        viewModel.onEvent(AddEditNoteEvent.EnteredTitle("Hello World"))
+        viewModel.onEvent(IAddEditNoteEvent.EnteredTitle("Hello World"))
 
         // ASSERT: The state instantly reflects the typed text
         assertEquals("Hello World", viewModel.state.value.title)
@@ -47,20 +47,20 @@ class AddEditNoteViewModelTest {
     fun `SaveNoteClicked with valid note triggers NoteSavedSuccessfully effect`() = runTest {
         // SETUP: Fake a successful database save
         val addNoteMock = mockk<AddNoteUseCase>()
-        coEvery { addNoteMock.invoke(any()) } returns NoteValidationResult.Success
+        coEvery { addNoteMock.invoke(any()) } returns INoteValidationResult.Success
         every { noteUseCases.addNote } returns addNoteMock
 
         // Fill in the title and description
-        viewModel.onEvent(AddEditNoteEvent.EnteredTitle("Valid Title"))
-        viewModel.onEvent(AddEditNoteEvent.EnteredDescription("Valid Description"))
+        viewModel.onEvent(IAddEditNoteEvent.EnteredTitle("Valid Title"))
+        viewModel.onEvent(IAddEditNoteEvent.EnteredDescription("Valid Description"))
 
         // ASSERT: Use Turbine to cleanly test the one-time Effect!
         viewModel.effect.test {
             // ACTION: Click save
-            viewModel.onEvent(AddEditNoteEvent.SaveNoteClicked)
+            viewModel.onEvent(IAddEditNoteEvent.SaveNoteClicked)
             
             val effect = awaitItem()
-            assertEquals(AddEditNoteEffect.NoteSavedSuccessfully, effect)
+            assertEquals(IAddEditNoteEffect.NoteSavedSuccessfully, effect)
         }
     }
 }

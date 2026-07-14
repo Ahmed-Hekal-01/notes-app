@@ -13,7 +13,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val noteUseCases: NoteUseCases
-) : MviViewModel<HomeState, HomeEvent, HomeEffect>() {
+) : MviViewModel<HomeState, IHomeEvent, IHomeEffect>() {
 
     override fun createInitialState(): HomeState = HomeState()
     private var getNotesJob: Job? = null
@@ -23,22 +23,22 @@ class HomeViewModel @Inject constructor(
         getNotes()
     }
 
-    override fun handleEvent(event: HomeEvent) {
+    override fun handleEvent(event: IHomeEvent) {
         when (event) {
-            is HomeEvent.SearchQueryChanged -> {
+            is IHomeEvent.SearchQueryChanged -> {
                 setState { copy(searchQuery = event.query) }
 
                 getNotes()
             }
 
-            is HomeEvent.DeleteNote -> {
+            is IHomeEvent.DeleteNote -> {
                 viewModelScope.launch {
                     noteUseCases.deleteNote(event.note)
                 }
             }
 
-            is HomeEvent.NoteClicked -> {
-                setEffect(HomeEffect.NavigateToNoteDetail(event.noteId))
+            is IHomeEvent.NoteClicked -> {
+                setEffect(IHomeEffect.NavigateToNoteDetail(event.noteId))
             }
         }
     }

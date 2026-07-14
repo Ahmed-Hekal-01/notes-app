@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase
     exportSchema = false
 )
 abstract class NoteDatabase : RoomDatabase() {
-    abstract val noteDao: NoteDao
+    abstract val noteDao: INoteDao
 
     companion object {
         const val DATABASE_NAME = "notes_db"
